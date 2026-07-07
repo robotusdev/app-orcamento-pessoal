@@ -154,7 +154,7 @@ export default function DashboardPage() {
                 Aguardando lançamentos para compilar o fluxo diário.
               </div>
             ) : (
-              <ResponsiveContainer width="100%" h="100%">
+              <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={areaData}>
                   <defs>
                     <linearGradient id="colorInc" x1="0" y1="0" x2="0" y2="1">
@@ -184,7 +184,7 @@ export default function DashboardPage() {
             {loading || pieData.length === 0 ? (
               <div className="text-slate-500 text-sm">Sem gastos registrados no período.</div>
             ) : (
-              <ResponsiveContainer width="100%" h="100%">
+              <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
                     data={pieData}
@@ -199,7 +199,7 @@ export default function DashboardPage() {
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(val: number) => `R$ ${val.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`} />
+                  <Tooltip formatter={(val: any) => `R$ ${Number(val).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`} />
                   <Legend verticalAlign="bottom" wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
                 </PieChart>
               </ResponsiveContainer>
